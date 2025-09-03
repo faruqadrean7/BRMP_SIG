@@ -2,10 +2,10 @@
 
 namespace App\Providers\Filament;
 
-use App\Filament\Resources\DeteksiHamaResource; // Impor resource ini
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -29,16 +29,10 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->colors([
-                'primary' => Color::Emerald,
+                'primary' => Color::Green,
             ])
-            ->brandName('Sistem Informasi Pertanian')
-            ->brandLogo(asset('images/logo.png'))
-            ->brandLogoHeight('2rem')
-            ->favicon(asset('favicon.ico'))
-            // Atur agar hanya menemukan DeteksiHamaResource
-->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
-->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\\Filament\\Admin\\Resources')
-
+            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
+            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
                 Pages\Dashboard::class,
             ])
@@ -62,14 +56,27 @@ class AdminPanelProvider extends PanelProvider
                 Authenticate::class,
             ])
             ->navigationGroups([
-                'Master Data',
-                'Data Pertanian',
-                'AI & Deteksi',
-                'Laporan',
+                NavigationGroup::make()
+                    ->label('Data Geografis')
+                    ->icon('heroicon-o-map')
+                    ->collapsed(),
+                NavigationGroup::make()
+                    ->label('Data Master')
+                    ->icon('heroicon-o-cube'),
+                NavigationGroup::make()
+                    ->label('Komoditas')
+                    ->icon('heroicon-o-beaker'),
+                NavigationGroup::make()
+                    ->label('OPT & Varietas')
+                    ->icon('heroicon-o-bug-ant'),
+                NavigationGroup::make()
+                    ->label('Diagnosis')
+                    ->icon('heroicon-o-shield-check'),
+                NavigationGroup::make()
+                    ->label('Laporan')
+                    ->icon('heroicon-o-document-text'),
             ])
             ->sidebarCollapsibleOnDesktop()
-            ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
-            ->databaseNotifications()
-            ->databaseNotificationsPolling('30s');
+            ->font('Inter');
     }
 }

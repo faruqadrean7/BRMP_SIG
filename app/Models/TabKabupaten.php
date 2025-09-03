@@ -19,15 +19,11 @@ class TabKabupaten extends Model
         'nama_kabupaten',
         'latitude',
         'longitude',
-        'kode_kabupaten',
-        'deskripsi',
-        'zoom_level',
     ];
 
     protected $casts = [
         'latitude' => 'decimal:8',
         'longitude' => 'decimal:8',
-        'zoom_level' => 'integer',
     ];
 
     public function provinsi(): BelongsTo

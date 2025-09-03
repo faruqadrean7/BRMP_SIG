@@ -14,24 +14,13 @@ class OrgPenTan extends Model
     use HasFactory, HasUuids, SoftDeletes;
 
     protected $table = 'org_pen_tan';
-
     protected $keyType = 'string';
     public $incrementing = false;
 
     protected $fillable = [
         'nama_opt',
-        'menyerang_tanaman',
         'jenis',
-        'kultur',
-        'gejala',
-        'kimiawi',
-        'hayati',
-        'fisik_mekanis',
         'gambar',
-    ];
-
-    protected $casts = [
-        'menyerang_tanaman' => 'array',
     ];
 
     public function varietasKedelai(): HasMany
@@ -49,9 +38,9 @@ class OrgPenTan extends Model
         return $this->hasMany(VarietasKacangHijau::class);
     }
 
-    public function deteksiHama(): HasMany
+    public function laporanDeteksi(): HasMany
     {
-        return $this->hasMany(DeteksiHama::class);
+        return $this->hasMany(LaporanDeteksi::class);
     }
 
     public function komoditasKedelai(): BelongsToMany
@@ -67,5 +56,22 @@ class OrgPenTan extends Model
     public function komoditasKacangHijau(): BelongsToMany
     {
         return $this->belongsToMany(KomKacangHijau::class, 'kacang_hijau_opt_pivot', 'org_pen_tan_id', 'kom_kacang_hijau_id');
+    }
+
+    public function gejala(): BelongsToMany
+    {
+        return $this->belongsToMany(Gejala::class, 'penyakit_gejala', 'org_pen_tan_id', 'gejala_id');
+    }
+
+    public function pengendalian(): BelongsToMany
+    {
+        return $this->belongsToMany(Pengendalian::class, 'penyakit_pengendalian', 'org_pen_tan_id', 'pengendalian_id');
+    }
+
+    // Tambah untuk kompleksitas deteksi: OPT resisted by varietas (many-to-many)
+    public function varietasResistensi(): BelongsToMany
+    {
+        return $this->belongsToMany(VarietasKedelai::class, 'opt_varietas_pivot', 'org_pen_tan_id', 'varietas_id') // Asumsi general varietas, adjust per komoditas if needed
+                    ->withPivot('tingkat_resistensi');
     }
 }

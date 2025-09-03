@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class TabKecamatan extends Model
 {
@@ -27,12 +28,9 @@ class TabKecamatan extends Model
         'kdr_c',
         'kdr_k',
         'ktk',
-        'bulan_hujan_id',
-        'rek_waktu_tanam_id',
         'kom_kedelai_id',
         'kom_kacang_tanah_id',
         'kom_kacang_hijau_id',
-        'zoom_level',
     ];
 
     protected $casts = [
@@ -43,9 +41,6 @@ class TabKecamatan extends Model
         'kdr_c' => 'decimal:2',
         'kdr_k' => 'decimal:2',
         'ktk' => 'decimal:2',
-        'bulan_hujan_id' => 'array',
-        'rek_waktu_tanam_id' => 'array',
-        'zoom_level' => 'integer',
     ];
 
     public function kabupaten(): BelongsTo
@@ -66,5 +61,11 @@ class TabKecamatan extends Model
     public function komoditasKacangHijau(): BelongsTo
     {
         return $this->belongsTo(KomKacangHijau::class, 'kom_kacang_hijau_id');
+    }
+
+    public function bulan(): BelongsToMany
+    {
+        return $this->belongsToMany(TabBulan::class, 'kecamatan_bulan_pivot', 'tab_kecamatan_id', 'tab_bulan_id')
+                    ->withPivot('tipe');
     }
 }

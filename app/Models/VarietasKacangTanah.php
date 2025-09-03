@@ -56,4 +56,11 @@ class VarietasKacangTanah extends Model
     {
         return $this->belongsToMany(KomKacangTanah::class, 'kacang_tanah_varietas_pivot', 'varietas_kacang_tanah_id', 'kom_kacang_tanah_id');
     }
+
+    // Tambah inverse resistensi
+    public function resistensiOpt(): BelongsToMany
+    {
+        return $this->belongsToMany(OrgPenTan::class, 'opt_varietas_pivot', 'varietas_id', 'org_pen_tan_id')
+                    ->withPivot('tingkat_resistensi');
+    }
 }

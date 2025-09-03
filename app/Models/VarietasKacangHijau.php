@@ -56,4 +56,10 @@ class VarietasKacangHijau extends Model
     {
         return $this->belongsToMany(KomKacangHijau::class, 'kacang_hijau_varietas_pivot', 'varietas_kacang_hijau_id', 'kom_kacang_hijau_id');
     }
+
+    public function resistensiOpt(): BelongsToMany
+    {
+        return $this->belongsToMany(OrgPenTan::class, 'opt_varietas_pivot', 'varietas_id', 'org_pen_tan_id')
+                    ->withPivot('tingkat_resistensi');
+    }
 }

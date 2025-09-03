@@ -17,16 +17,11 @@ class TabProvinsi extends Model
         'nama_provinsi',
         'latitude',
         'longitude',
-        'kode_provinsi',
-        'deskripsi',
-        'ibu_kota',
-        'zoom_level',
     ];
 
     protected $casts = [
         'latitude' => 'decimal:8',
         'longitude' => 'decimal:8',
-        'zoom_level' => 'integer',
     ];
 
     public function kabupaten(): HasMany
