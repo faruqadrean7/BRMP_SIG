@@ -45,7 +45,8 @@ class PengendalianInsektisidaPivotSeeder extends Seeder
         }
 
         // Masukkan data ke dalam pivot table
-        DB::table('pengendalian_insektisida')->insert($pivotData);
+        DB::table('pengendalian_insektisida_pivot')->insert($pivotData);
+
 
         echo "Successfully seeded " . count($pivotData) . " entries into pengendalian_insektisida.\n";
     }

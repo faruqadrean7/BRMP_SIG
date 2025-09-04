@@ -1,10 +1,9 @@
 <?php
 
-// ProvinsiSeeder.php
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\TabProvinsi;
+use Illuminate\Support\Facades\DB;
 
 class ProvinsiSeeder extends Seeder
 {
@@ -13,62 +12,49 @@ class ProvinsiSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
+    public function run(): void
     {
-        $provinsis = [
-            // Pulau Sumatera
-            ['nama_provinsi' => 'Aceh', 'latitude' => 4.695135, 'longitude' => 96.749397],
-            ['nama_provinsi' => 'Sumatera Utara', 'latitude' => 2.115355, 'longitude' => 99.545091],
-            ['nama_provinsi' => 'Sumatera Barat', 'latitude' => -0.871583, 'longitude' => 100.465063],
-            ['nama_provinsi' => 'Riau', 'latitude' => 0.509800, 'longitude' => 101.520921],
-            ['nama_provinsi' => 'Jambi', 'latitude' => -1.485183, 'longitude' => 102.164860],
-            ['nama_provinsi' => 'Sumatera Selatan', 'latitude' => -3.319437, 'longitude' => 103.916781],
-            ['nama_provinsi' => 'Bengkulu', 'latitude' => -3.566371, 'longitude' => 102.345674],
-            ['nama_provinsi' => 'Lampung', 'latitude' => -4.551699, 'longitude' => 105.405295],
-            ['nama_provinsi' => 'Kepulauan Bangka Belitung', 'latitude' => -2.483189, 'longitude' => 106.539353],
-            ['nama_provinsi' => 'Kepulauan Riau', 'latitude' => 0.170460, 'longitude' => 104.478988],
-
-            // Pulau Jawa
-            ['nama_provinsi' => 'DKI Jakarta', 'latitude' => -6.211544, 'longitude' => 106.845172],
-            ['nama_provinsi' => 'Jawa Barat', 'latitude' => -7.090911, 'longitude' => 107.668887],
-            ['nama_provinsi' => 'Jawa Tengah', 'latitude' => -7.150975, 'longitude' => 110.140259],
-            ['nama_provinsi' => 'DI Yogyakarta', 'latitude' => -7.795557, 'longitude' => 110.369446],
-            ['nama_provinsi' => 'Jawa Timur', 'latitude' => -7.536064, 'longitude' => 112.238402],
-            ['nama_provinsi' => 'Banten', 'latitude' => -6.405817, 'longitude' => 106.064015],
-
-            // Pulau Kalimantan
-            ['nama_provinsi' => 'Kalimantan Barat', 'latitude' => -0.278783, 'longitude' => 111.472718],
-            ['nama_provinsi' => 'Kalimantan Tengah', 'latitude' => -1.492080, 'longitude' => 113.818222],
-            ['nama_provinsi' => 'Kalimantan Selatan', 'latitude' => -3.316698, 'longitude' => 114.590001],
-            ['nama_provinsi' => 'Kalimantan Timur', 'latitude' => 0.525049, 'longitude' => 116.423719],
-            ['nama_provinsi' => 'Kalimantan Utara', 'latitude' => 2.898801, 'longitude' => 116.711804],
-
-            // Pulau Sulawesi
-            ['nama_provinsi' => 'Sulawesi Utara', 'latitude' => 1.259503, 'longitude' => 124.901192],
-            ['nama_provinsi' => 'Sulawesi Tengah', 'latitude' => -1.430025, 'longitude' => 121.445657],
-            ['nama_provinsi' => 'Sulawesi Selatan', 'latitude' => -3.649669, 'longitude' => 119.951554],
-            ['nama_provinsi' => 'Sulawesi Tenggara', 'latitude' => -4.012529, 'longitude' => 122.502859],
-            ['nama_provinsi' => 'Gorontalo', 'latitude' => 0.697699, 'longitude' => 122.446869],
-            ['nama_provinsi' => 'Sulawesi Barat', 'latitude' => -2.844111, 'longitude' => 119.232078],
-
-            // Pulau Bali & Nusa Tenggara
-            ['nama_provinsi' => 'Bali', 'latitude' => -8.340539, 'longitude' => 115.091940],
-            ['nama_provinsi' => 'Nusa Tenggara Barat', 'latitude' => -8.652150, 'longitude' => 117.361665],
-            ['nama_provinsi' => 'Nusa Tenggara Timur', 'latitude' => -8.583333, 'longitude' => 120.650000],
-
-            // Pulau Maluku & Papua
-            ['nama_provinsi' => 'Maluku', 'latitude' => -3.238462, 'longitude' => 128.016986],
-            ['nama_provinsi' => 'Maluku Utara', 'latitude' => 1.486249, 'longitude' => 127.846664],
-            ['nama_provinsi' => 'Papua', 'latitude' => -4.269992, 'longitude' => 138.625123],
-            ['nama_provinsi' => 'Papua Barat', 'latitude' => -1.388836, 'longitude' => 132.848834],
-            ['nama_provinsi' => 'Papua Pegunungan', 'latitude' => -4.0089, 'longitude' => 139.1171],
-            ['nama_provinsi' => 'Papua Selatan', 'latitude' => -7.3117, 'longitude' => 138.8344],
-            ['nama_provinsi' => 'Papua Tengah', 'latitude' => -3.8569, 'longitude' => 136.2155],
-            ['nama_provinsi' => 'Papua Barat Daya', 'latitude' => -0.8384, 'longitude' => 131.5471],
+        $provinces = [
+            ['id' => '11', 'nama_provinsi' => 'Aceh', 'latitude' => 5.5583, 'longitude' => 95.3195],
+            ['id' => '12', 'nama_provinsi' => 'Sumatera Utara', 'latitude' => 3.5952, 'longitude' => 98.6775],
+            ['id' => '13', 'nama_provinsi' => 'Sumatera Barat', 'latitude' => -0.9458, 'longitude' => 100.4140],
+            ['id' => '14', 'nama_provinsi' => 'Riau', 'latitude' => 0.5104, 'longitude' => 101.4468],
+            ['id' => '15', 'nama_provinsi' => 'Jambi', 'latitude' => -1.6116, 'longitude' => 103.6131],
+            ['id' => '16', 'nama_provinsi' => 'Sumatera Selatan', 'latitude' => -2.9909, 'longitude' => 104.7566],
+            ['id' => '17', 'nama_provinsi' => 'Bengkulu', 'latitude' => -3.7925, 'longitude' => 102.2608],
+            ['id' => '18', 'nama_provinsi' => 'Lampung', 'latitude' => -5.4500, 'longitude' => 105.2667],
+            ['id' => '19', 'nama_provinsi' => 'Kepulauan Bangka Belitung', 'latitude' => -2.0341, 'longitude' => 106.1054],
+            ['id' => '21', 'nama_provinsi' => 'Kepulauan Riau', 'latitude' => 1.0500, 'longitude' => 104.0333],
+            ['id' => '31', 'nama_provinsi' => 'DKI Jakarta', 'latitude' => -6.1754, 'longitude' => 106.8272],
+            ['id' => '32', 'nama_provinsi' => 'Jawa Barat', 'latitude' => -6.9175, 'longitude' => 107.6191],
+            ['id' => '33', 'nama_provinsi' => 'Jawa Tengah', 'latitude' => -6.9667, 'longitude' => 110.4167],
+            ['id' => '34', 'nama_provinsi' => 'DI Yogyakarta', 'latitude' => -7.7956, 'longitude' => 110.3695],
+            ['id' => '35', 'nama_provinsi' => 'Jawa Timur', 'latitude' => -7.2500, 'longitude' => 112.7500],
+            ['id' => '36', 'nama_provinsi' => 'Banten', 'latitude' => -6.1200, 'longitude' => 106.1300],
+            ['id' => '51', 'nama_provinsi' => 'Bali', 'latitude' => -8.6500, 'longitude' => 115.2167],
+            ['id' => '52', 'nama_provinsi' => 'Nusa Tenggara Barat', 'latitude' => -8.5833, 'longitude' => 116.1167],
+            ['id' => '53', 'nama_provinsi' => 'Nusa Tenggara Timur', 'latitude' => -10.1788, 'longitude' => 123.5989],
+            ['id' => '61', 'nama_provinsi' => 'Kalimantan Barat', 'latitude' => -0.0249, 'longitude' => 109.3406],
+            ['id' => '62', 'nama_provinsi' => 'Kalimantan Tengah', 'latitude' => -1.4500, 'longitude' => 113.8167],
+            ['id' => '63', 'nama_provinsi' => 'Kalimantan Selatan', 'latitude' => -3.3167, 'longitude' => 114.5936],
+            ['id' => '64', 'nama_provinsi' => 'Kalimantan Timur', 'latitude' => -0.5000, 'longitude' => 117.1500],
+            ['id' => '65', 'nama_provinsi' => 'Kalimantan Utara', 'latitude' => 2.8333, 'longitude' => 117.6333],
+            ['id' => '71', 'nama_provinsi' => 'Sulawesi Utara', 'latitude' => 1.4748, 'longitude' => 124.8421],
+            ['id' => '72', 'nama_provinsi' => 'Sulawesi Tengah', 'latitude' => -0.8906, 'longitude' => 119.8707],
+            ['id' => '73', 'nama_provinsi' => 'Sulawesi Selatan', 'latitude' => -5.1477, 'longitude' => 119.4327],
+            ['id' => '74', 'nama_provinsi' => 'Sulawesi Tenggara', 'latitude' => -3.9912, 'longitude' => 122.5186],
+            ['id' => '75', 'nama_provinsi' => 'Gorontalo', 'latitude' => 0.5400, 'longitude' => 123.0500],
+            ['id' => '76', 'nama_provinsi' => 'Sulawesi Barat', 'latitude' => -2.5500, 'longitude' => 118.9167],
+            ['id' => '81', 'nama_provinsi' => 'Maluku', 'latitude' => -3.6500, 'longitude' => 128.1750],
+            ['id' => '82', 'nama_provinsi' => 'Maluku Utara', 'latitude' => 0.7833, 'longitude' => 127.3833],
+            ['id' => '91', 'nama_provinsi' => 'Papua', 'latitude' => -2.5333, 'longitude' => 140.7000],
+            ['id' => '92', 'nama_provinsi' => 'Papua Barat', 'latitude' => -0.8870, 'longitude' => 134.0792],
+            ['id' => '93', 'nama_provinsi' => 'Papua Selatan', 'latitude' => -8.4116, 'longitude' => 140.4079],
+            ['id' => '94', 'nama_provinsi' => 'Papua Tengah', 'latitude' => -4.0175, 'longitude' => 136.2155],
+            ['id' => '95', 'nama_provinsi' => 'Papua Pegunungan', 'latitude' => -4.5422, 'longitude' => 138.6475],
+            ['id' => '96', 'nama_provinsi' => 'Papua Barat Daya', 'latitude' => -1.2500, 'longitude' => 131.0000],
         ];
 
-        foreach ($provinsis as $provinsi) {
-            TabProvinsi::create($provinsi);
-        }
+        DB::table('tab_provinsi')->insert($provinces);
     }
 }

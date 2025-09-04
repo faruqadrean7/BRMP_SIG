@@ -8,14 +8,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('tab_provinsi', function (Blueprint $table) {
-            $table->string('id', 2)->primary(); // Kode Mendagri sebagai ID
-            $table->string('nama_provinsi', 64);
-            $table->decimal('latitude', 10, 8)->nullable();
-            $table->decimal('longitude', 11, 8)->nullable();
-            $table->timestamps();
-            $table->softDeletes();
-        });
+Schema::create('tab_provinsi', function (Blueprint $table) {
+    $table->string('id', 2)->primary(); // kode provinsi
+    $table->string('nama_provinsi', 64);
+    $table->decimal('latitude', 10, 8)->nullable();
+    $table->decimal('longitude', 11, 8)->nullable();
+    $table->timestamps();
+    $table->softDeletes();
+});
+
     }
 
     public function down(): void

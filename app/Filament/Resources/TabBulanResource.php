@@ -14,9 +14,12 @@ use Filament\Tables\Table;
 class TabBulanResource extends Resource
 {
     protected static ?string $model = TabBulan::class;
+    
     protected static ?string $navigationIcon = 'heroicon-o-calendar-days';
+    protected static ?string $navigationLabel = 'Data Bulan';
+    protected static ?string $modelLabel = 'Bulan';
+    protected static ?string $pluralModelLabel = 'Data Bulan';
     protected static ?string $navigationGroup = 'Geographic Data';
-    protected static ?string $navigationLabel = 'Bulan';
     protected static ?int $navigationSort = 1;
 
     public static function form(Form $form): Form
@@ -24,9 +27,12 @@ class TabBulanResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('nama_bulan')
+                    ->label('Nama Bulan')
                     ->required()
                     ->maxLength(255),
+
                 Forms\Components\TextInput::make('angka_bulan')
+                    ->label('Angka Bulan')
                     ->required()
                     ->numeric()
                     ->minValue(1)
@@ -39,32 +45,18 @@ class TabBulanResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('angka_bulan')
-                    ->sortable()
-                    ->label('No'),
+                    ->label('No.')
+                    ->sortable(),
+
                 Tables\Columns\TextColumn::make('nama_bulan')
+                    ->label('Nama Bulan')
                     ->searchable()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('kecamatan_count')
-                    ->counts('kecamatan')
-                    ->label('Terkait Kecamatan'),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('angka_bulan')
-            ->filters([
-                Tables\Filters\TrashedFilter::make(),
-            ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
-            ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
             ]);
     }
 

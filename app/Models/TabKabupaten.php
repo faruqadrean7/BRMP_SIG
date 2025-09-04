@@ -2,37 +2,29 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\TabProvinsi;
+use App\Models\TabKecamatan;
 
 class TabKabupaten extends Model
 {
-    use HasFactory, SoftDeletes;
+    use SoftDeletes;
 
     protected $table = 'tab_kabupaten';
+    protected $primaryKey = 'id';
+    public $incrementing = false;
+    protected $keyType = 'string';
 
-    protected $fillable = [
-        'tab_provinsi_id',
-        'nama_kabupaten',
-        'latitude',
-        'longitude',
-    ];
+    protected $fillable = ['id', 'tab_provinsi_id', 'nama_kabupaten', 'latitude', 'longitude'];
 
-    protected $casts = [
-        'latitude' => 'decimal:8',
-        'longitude' => 'decimal:8',
-    ];
-
-    public function provinsi(): BelongsTo
+    public function provinsi()
     {
-        return $this->belongsTo(TabProvinsi::class, 'tab_provinsi_id');
+        return $this->belongsTo(TabProvinsi::class, 'tab_provinsi_id', 'id');
     }
 
-    public function kecamatan(): HasMany
+    public function kecamatan()
     {
-        return $this->hasMany(TabKecamatan::class, 'tab_kabupaten_id');
+        return $this->hasMany(TabKecamatan::class, 'tab_kabupaten_id', 'id');
     }
 }

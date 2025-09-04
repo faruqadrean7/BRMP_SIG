@@ -23,6 +23,12 @@ class TabProvinsiResource extends Resource
     {
         return $form
             ->schema([
+                Forms\Components\TextInput::make('id')
+    ->label('Kode Provinsi (Mendagri)')
+    ->required()
+    ->maxLength(2)
+    ->unique(ignoreRecord: true),
+
                 Forms\Components\TextInput::make('nama_provinsi')
                     ->required()
                     ->maxLength(64)
@@ -46,6 +52,11 @@ class TabProvinsiResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\TextColumn::make('id')
+    ->label('Kode Provinsi')
+    ->searchable()
+    ->sortable(),
+
                 Tables\Columns\TextColumn::make('nama_provinsi')
                     ->searchable()
                     ->sortable(),

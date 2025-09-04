@@ -24,6 +24,12 @@ class TabKabupatenResource extends Resource
     {
         return $form
             ->schema([
+                Forms\Components\TextInput::make('id')
+    ->label('Kode Kabupaten (Mendagri)')
+    ->required()
+    ->maxLength(4)
+    ->unique(ignoreRecord: true),
+
                 Forms\Components\Select::make('tab_provinsi_id')
                     ->relationship('provinsi', 'nama_provinsi')
                     ->required()
@@ -50,6 +56,11 @@ class TabKabupatenResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\TextColumn::make('id')
+    ->label('Kode Kabupaten')
+    ->searchable()
+    ->sortable(),
+
                 Tables\Columns\TextColumn::make('provinsi.nama_provinsi')
                     ->sortable()
                     ->searchable(),
